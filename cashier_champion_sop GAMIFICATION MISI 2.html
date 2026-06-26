@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashier Champion: Antrean Peak Hour</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Space Grotesk', sans-serif; 
+            background-color: #f3f4f6; 
+            background-image: radial-gradient(#1e293b 1.5px, transparent 1.5px); 
+            background-size: 24px 24px; 
+            touch-action: manipulation; 
+        }
+        /* Neo-Brutalism Design Utilities */
+        .neo-card { 
+            background-color: #ffffff; 
+            border: 4px solid #000000; 
+            border-radius: 16px; 
+            box-shadow: 8px 8px 0px 0px #000000; 
+            transition: transform 0.2s, box-shadow 0.2s; 
+        }
+        .neo-btn { 
+            border: 4px solid #000000; 
+            border-radius: 12px; 
+            box-shadow: 4px 4px 0px 0px #000000; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            transition: all 0.1s ease; 
+            cursor: pointer; 
+        }
+        .neo-btn:active:not(:disabled) { 
+            transform: translate(4px, 4px); 
+            box-shadow: 0px 0px 0px 0px #000000; 
+        }
+        .neo-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .neo-input { 
+            border: 4px solid #000000; 
+            border-radius: 12px; 
+            box-shadow: 4px 4px 0px 0px #000000; 
+            transition: all 0.2s ease; 
+        }
+        .neo-input:focus { 
+            outline: none; 
+            background-color: #fef08a; 
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #000000;
+        }
+        .patience-bar { 
+            height: 100%; 
+            transition: width 0.1s linear, background-color 0.3s; 
+        }
+        .shake { 
+            animation: shake 0.5s; 
+        }
+        @keyframes shake { 
+            0% { transform: translate(1px, 1px) rotate(0deg); } 
+            10% { transform: translate(-1px, -2px) rotate(-1deg); } 
+            30% { transform: translate(-3px, 0px) rotate(1deg); } 
+            50% { transform: translate(3px, 2px) rotate(0deg); } 
+            70% { transform: translate(-1px, -1px) rotate(1deg); } 
+            100% { transform: translate(1px, -2px) rotate(0deg); } 
+        }
+        .hide { display: none !important; }
+        .fade-in { animation: fadeIn 0.4s forwards; }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(12px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .app-container { 
+            width: 100%; 
+            max-width: 520px; 
+            margin: 0 auto; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+        }
+    </style>
+</head>
+<body class="text-gray-900 p-3">
+
+    <div class="app-container">
+        
+        <!-- HEADER SOUND CONTROLLER -->
+        <div class="flex justify-end mb-2 gap-2">
+            <button id="global-mute-btn" class="neo-btn bg-yellow-300 py-2 px-4 text-xs flex items-center gap-1">
+                <span id="sound-icon">🔊</span> <span id="sound-text">PLAY AUDIO</span>
+            </button>
+        </div>
+
+        <!-- SCREEN 1: LOGIN & VERIFICATION -->
+        <div id="screen-login" class="neo-card p-6 flex flex-col gap-6 fade-in bg-amber-300">
+            <div class="text-center">
+                <div class="inline-block bg-white border-4 border-black p-2 rounded-xl mb-2 rotate-[-2deg]">
+                    <span class="text-3xl">🍔</span><span class="text-3xl">🍟</span><span class="text-3xl">🥤</span>
+                </div>
+                <h1 class="text-4xl font-black uppercase tracking-tight leading-none">CASHIER<br>CHAMPION</h1>
+                <p class="text-xs font-black uppercase tracking-widest mt-2 bg-black text-white py-1 px-3 inline-block rounded-md">Peak Hour SOP Trainer</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block font-black mb-1 text-sm uppercase">Nama Lengkap Karyawan</label>
+                    <input type="text" id="input-nama" class="neo-input w-full p-3 font-bold text-lg" placeholder="NAMA ALFABET ONLY" autocomplete="off">
+                </div>
+                <div>
+                    <label class="block font-black mb-1 text-sm uppercase">NIK Karyawan</label>
+                    <input type="text" id="input-nik" class="neo-input w-full p-3 font-bold text-lg" placeholder="NIK ANGKA ONLY" autocomplete="off">
+                </div>
+            </div>
+            
+            <button id="btn-login" class="neo-btn bg-emerald-400 p-4 text-xl w-full hover:bg-emerald-300">Mulai Verifikasi 🚀</button>
+            <p class="text-center text-xs font-black border-t-2 border-black pt-3">Education & Training Dept. © 2026</p>
+        </div>
+
+        <!-- SCREEN 2: BRIEFING & INSTRUCTION -->
+        <div id="screen-briefing" class="neo-card p-6 flex flex-col gap-5 hide bg-cyan-200">
+            <div class="flex items-center gap-4 bg-white p-4 border-4 border-black rounded-2xl">
+                <div class="text-5xl bg-yellow-200 p-2 border-2 border-black rounded-full">👩‍💼</div>
+                <div>
+                    <p class="text-xs font-bold uppercase text-gray-500">Instruktur Pembimbing</p>
+                    <h3 class="font-black text-xl text-black">Manager Yuli</h3>
+                </div>
+            </div>
+            
+            <div class="bg-white border-4 border-black rounded-xl p-4 space-y-3">
+                <h4 class="font-black text-md text-red-500 uppercase border-b-2 border-dashed border-black pb-1">🎯 OBJEKTIF UTAMA</h4>
+                <p class="font-bold text-sm text-gray-800 leading-relaxed">
+                    Selamat datang di simulator kasir Foodcourt BSD Plaza! 
+                    Kamu akan melayani antrean pelanggan melewati <span class="bg-yellow-200 px-1 py-0.5 rounded">8 Fase Transaksi SOP</span> secara berurutan.
+                </p>
+                
+                <h4 class="font-black text-md text-cyan-600 uppercase border-b-2 border-dashed border-black pb-1">📜 PERATURAN LAPANGAN</h4>
+                <ul class="text-xs font-bold space-y-2 text-gray-700">
+                    <li class="flex items-start gap-2">⏱️ <span>Setiap fase dibatasi waktu <strong class="text-black">15 detik</strong> kesabaran pelanggan.</span></li>
+                    <li class="flex items-start gap-2">🎯 <span>Pilihlah kalimat sapaan dan prosedur yang persis sesuai standar resmi.</span></li>
+                    <li class="flex items-start gap-2">🏅 <span>Dapatkan lencana spesial berdasarkan performa akurasi pelayananmu!</span></li>
+                </ul>
+            </div>
+            
+            <button id="btn-start" class="neo-btn bg-pink-400 p-4 text-xl w-full text-black hover:bg-pink-300">Mulai Layani Antrean! 🔔</button>
+            <p class="text-center text-xs font-black">Education & Training Dept. © 2026</p>
+        </div>
+
+        <!-- SCREEN 3: GAMEPLAY CORES -->
+        <div id="screen-game" class="flex flex-col gap-4 hide h-full">
+            <!-- STATUS BAR -->
+            <div class="neo-card p-4 bg-white flex justify-between items-center">
+                <div>
+                    <p class="text-2xs font-bold uppercase text-gray-500">Total Skor</p>
+                    <p id="ui-score" class="text-2xl font-black text-emerald-600">0</p>
+                </div>
+                <div class="text-center flex-1 mx-4">
+                    <div class="flex justify-between text-2xs font-bold mb-1">
+                        <span>PROGRESS STRUKTUR SOP</span>
+                        <span id="ui-progress-text">0/8 (0%)</span>
+                    </div>
+                    <div class="w-full bg-gray-200 border-4 border-black h-5 overflow-hidden rounded-full relative">
+                        <div id="ui-progress" class="bg-pink-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-2xs font-bold uppercase text-gray-500 text-right">Lencana</p>
+                    <div id="ui-active-badge" class="text-2xl" title="Lencana Aktif">⏳</div>
+                </div>
+            </div>
+
+            <!-- CUSTOMER PREVIEW CARD -->
+            <div id="customer-box" class="neo-card flex-1 bg-violet-100 p-5 flex flex-col justify-between relative overflow-hidden min-h-[220px]">
+                <!-- Patience/Timer Bar -->
+                <div class="absolute top-0 left-0 w-full h-3 border-b-2 border-black bg-gray-300">
+                    <div id="ui-timer" class="patience-bar bg-emerald-500 w-full"></div>
+                </div>
+                
+                <div class="flex justify-between items-center mt-3">
+                    <span id="ui-phase-indicator" class="text-xs font-black uppercase bg-black text-white px-2 py-1 rounded">FASE 1: SAMBUTAN</span>
+                    <span id="ui-timer-text" class="text-xs font-black bg-red-200 border-2 border-black px-2 py-0.5 rounded">15.0s</span>
+                </div>
+
+                <div class="text-center my-6 flex flex-col items-center gap-3">
+                    <div class="w-20 h-20 bg-white border-4 border-black rounded-full flex items-center justify-center text-4xl shadow-md">
+                        <span id="ui-customer-avatar">🧑</span>
+                    </div>
+                    <div class="bg-white border-4 border-black p-4 rounded-xl relative w-full shadow-sm">
+                        <div class="absolute top-[-10px] left-[50%] translate-x-[-50%] w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[10px] border-b-black"></div>
+                        <p id="ui-customer-text" class="font-black text-sm text-gray-800 leading-snug">...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHOICES CONTAINER -->
+            <div id="ui-options" class="flex flex-col gap-3">
+                <!-- Buttons injected dynamically -->
+            </div>
+        </div>
+
+        <!-- INTERMEDIATE FEEDBACK MODAL (Neo-Brutalist popup for instruction learning) -->
+        <div id="feedback-modal" class="neo-card p-6 fixed inset-x-3 top-[15%] z-50 bg-white shadow-2xl hide max-w-[480px] mx-auto">
+            <h3 id="feedback-title" class="text-2xl font-black uppercase text-center mb-2">Benar! 🎉</h3>
+            <div class="border-4 border-black p-4 rounded-xl bg-gray-50 mb-4">
+                <p id="feedback-text" class="font-bold text-sm text-gray-700 leading-relaxed"></p>
+            </div>
+            <button id="btn-feedback-next" class="neo-btn bg-emerald-400 p-3 w-full text-lg">Lanjut ke Fase Berikutnya ➡️</button>
+        </div>
+        <div id="modal-overlay" class="fixed inset-0 bg-black opacity-50 z-40 hide"></div>
+
+        <!-- SCREEN 4: RESULTS & DEBRIEFING -->
+        <div id="screen-result" class="neo-card p-6 flex flex-col gap-5 hide bg-indigo-100">
+            <div class="text-center">
+                <span class="text-5xl">🏆</span>
+                <h2 class="text-3xl font-black uppercase tracking-tight mt-2">DEBRIEFING HASIL</h2>
+                <p class="text-sm font-bold text-gray-600">Evaluasi Pelayanan Foodcourt BSD Plaza</p>
+            </div>
+
+            <div class="bg-white border-4 border-black p-4 rounded-2xl flex flex-col items-center gap-1">
+                <p class="text-xs font-bold text-gray-500 uppercase">Skor Kompetensi Akhir</p>
+                <p id="ui-final-score" class="text-5xl font-black text-black">0</p>
+                <div id="ui-badge-container" class="mt-2 flex flex-col items-center gap-1">
+                    <span id="ui-final-badge" class="text-4xl">🏅</span>
+                    <span id="ui-final-badge-title" class="text-xs font-black uppercase bg-yellow-300 border-2 border-black px-2 py-0.5 rounded">SOP MASTER</span>
+                </div>
+            </div>
+
+            <!-- POSITIVE REINFORCEMENT PANEL -->
+            <div class="bg-white border-4 border-black p-4 rounded-2xl">
+                <p class="text-xs font-black uppercase text-red-500 mb-1">📢 Penilaian Instruktur Yuli:</p>
+                <p id="ui-reinforcement" class="font-bold text-xs text-gray-700 leading-relaxed"></p>
+            </div>
+
+            <!-- PERFORMANCE DETAILS -->
+            <div class="space-y-2">
+                <p class="font-black text-xs uppercase text-gray-700">Detail Evaluasi Tiap SOP:</p>
+                <div id="ui-feedback-list" class="space-y-2 max-h-48 overflow-y-auto pr-1 border-2 border-black rounded-xl p-2 bg-white">
+                    <!-- List items generated dynamically -->
+                </div>
+            </div>
+
+            <button id="btn-restart" class="neo-btn bg-emerald-400 p-4 w-full text-xl">Ulangi Pelatihan 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // --- WEB AUDIO API ENGINE ---
+        let audioCtx = null;
+        let bgmNode = null;
+        let isMuted = true;
+
+        function initAudio() {
+            if (audioCtx) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        // Custom Synth Loopable BGM (8-Bit Gen-Z Tech Vibe)
+        function playBGM() {
+            if (isMuted) return;
+            initAudio();
+            
+            // Re-use or rebuild
+            if (bgmNode) {
+                try { bgmNode.stop(); } catch(e){}
+            }
+
+            // Create custom synthesizer nodes for retro feel BGM
+            const duration = 2.0; 
+            const bufferSize = audioCtx.sampleRate * duration;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+
+            // Synthesize simple chord loop
+            const notes = [261.63, 329.63, 392.00, 523.25]; // C major arpeggio
+            for (let i = 0; i < bufferSize; i++) {
+                const t = i / audioCtx.sampleRate;
+                const noteIndex = Math.floor((t * 4) % notes.length);
+                const freq = notes[noteIndex];
+                data[i] = Math.sin(2 * Math.PI * freq * t) * 0.04 * Math.sin(Math.PI * t / duration);
+            }
+
+            bgmNode = audioCtx.createBufferSource();
+            bgmNode.buffer = buffer;
+            bgmNode.loop = true;
+
+            const gainNode = audioCtx.createGain();
+            gainNode.gain.value = 0.4; // Low background volume
+
+            bgmNode.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            bgmNode.start();
+        }
+
+        function stopBGM() {
+            if (bgmNode) {
+                try { bgmNode.stop(); } catch(e){}
+                bgmNode = null;
+            }
+        }
+
+        // Play SFX (Synthesizer Chimes)
+        function playSFX(type) {
+            if (isMuted) return;
+            initAudio();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'correct') {
+                // Happy ascending perfect chime
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'wrong') {
+                // Sad buzzer descending sound
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.linearRampToValueAtTime(80, now + 0.35);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.start(now);
+                osc.stop(now + 0.45);
+            } else if (type === 'click') {
+                // Subtle pop click sound
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, now);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } else if (type === 'victory') {
+                // Uplifting fanfare
+                osc.type = 'square';
+                const melody = [523.25, 523.25, 523.25, 659.25, 523.25, 783.99];
+                const timings = [0, 0.1, 0.2, 0.3, 0.4, 0.5];
+                melody.forEach((f, index) => {
+                    osc.frequency.setValueAtTime(f, now + timings[index]);
+                });
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.8);
+                osc.start(now);
+                osc.stop(now + 0.85);
+            }
+        }
+
+        // --- CORE GAME DATA ---
+        // Questions exactly mapped to 8-Step SOP and configured appropriately
+        const questions = [
+            {
+                phase: "FASE 1: SAMBUTAN & SAPAAN AWAL",
+                avatar: "🧑‍🦰",
+                customer: "(Pelanggan baru saja datang dan mendekati area loket kasir...)",
+                options: [
+                    { 
+                        text: "Selamat siang Kakak! Selamat datang di Foodcourt BSD Plaza. Silakan mau pesan menu apa hari ini? Mohon maaf Kak, mau makan di tempat (Dine-in) atau dibawa pulang (Take Away)?", 
+                        isCorrect: true, 
+                        feedback: "Sempurna! Anda menyapa pelanggan dengan sopan, menyebut brand Foodcourt BSD Plaza dengan benar, dan langsung menanyakan metode penyajian." 
+                    },
+                    { 
+                        text: "Mau makan di sini atau bawa pulang saja Kak? Silakan langsung pesan ya.", 
+                        isCorrect: false, 
+                        feedback: "Kurang tepat. Anda memotong salam resmi dan tidak menyebut identitas Foodcourt BSD Plaza." 
+                    },
+                    { 
+                        text: "Halo, selamat datang di counter kami. Silakan pesan makanannya. Mau dibungkus?", 
+                        isCorrect: false, 
+                        feedback: "Kurang standar. Tidak ada salam resmi penanda brand Foodcourt BSD Plaza dan pertanyaan dine-in/take-away kurang profesional." 
+                    }
+                ]
+            },
+            {
+                phase: "FASE 2: REKOMENDASI & SUGGESTIVE SELLING",
+                avatar: "👨‍🦱",
+                customer: "Saya bingung mau makan apa, ada rekomendasi? Tapi saya hanya memesan makanan tanpa minuman ya Kak.",
+                options: [
+                    { 
+                        text: "Boleh dicoba Kak, menu favorit kami ada Nasi Goreng Spesial dari Counter A. Ini best seller karena bumbunya meresap. Mau pesan berapa porsi Kak? Sekalian minumnya Kak? Yang sedang promo Es Teh Manis yang segar banget, cuma 20 ribu. Atau mau tambah gorengan untuk cemilan Kak?", 
+                        isCorrect: true, 
+                        feedback: "Luar biasa! Selain memberi rekomendasi berdaya tarik tinggi, Anda sukses menjalankan suggestive selling (es teh & gorengan) meskipun pelanggan awalnya menolak minuman." 
+                    },
+                    { 
+                        text: "Ya sudah kalau tidak mau minuman. Rekomendasi terbaik kami cuma Nasi Goreng Spesial sih Kak. Mau itu saja?", 
+                        isCorrect: false, 
+                        feedback: "Kurang optimal. Anda langsung menyerah dan melalaikan tugas penawaran tambahan (Suggestive Selling)." 
+                    },
+                    { 
+                        text: "Cari saja rekomendasi menu favorit di plang atas Kak. Kalau tidak pesan minum, langsung saya buatkan nota makannya.", 
+                        isCorrect: false, 
+                        feedback: "Tidak ramah! Menolak membantu memberikan rekomendasi langsung melanggar prinsip kepuasan pelanggan." 
+                    }
+                ]
+            },
+            {
+                phase: "FASE 3: PENGINPUTAN PESANAN KASIR",
+                avatar: "👩",
+                customer: "Boleh deh, saya tambah Es Teh Manis dan gorengannya. Bagaimana cara memprosesnya di mesin kasir Kak?",
+                options: [
+                    { 
+                        text: "Boleh dibantu diserahkan pesanannya pada nota rangkap dari counternya kak?", 
+                        isCorrect: true, 
+                        feedback: "Tepat! Sebagai kasir, Anda wajib mengonfirmasi masukan pesanan fisik melalui nota rangkap counter terlebih dahulu." 
+                    },
+                    { 
+                        text: "Tunggu sebentar, saya input manual langsung di komputer ya Kak. Tidak butuh nota counter.", 
+                        isCorrect: false, 
+                        feedback: "Salah! Penginputan tanpa pencocokan nota rangkap counter rentan memicu selisih stok makanan." 
+                    },
+                    { 
+                        text: "Ketik dulu di layar ya Kak. Mana nota belanjanya? Biar saya yang ambil.", 
+                        isCorrect: false, 
+                        feedback: "Kurang sopan. Intonasi dan cara meminta dokumen konsumen tidak sesuai standar pelayanan prima." 
+                    }
+                ]
+            },
+            {
+                phase: "FASE 4: REPEATING ORDER",
+                avatar: "🧑‍🦰",
+                customer: "(Pelanggan menyerahkan nota dari counter utama...)",
+                options: [
+                    { 
+                        text: "Aku ulang ya Kak pesanannya: 1 Nasi Goreng Spesial dan 1 Es Teh Manis. Apakah sudah sesuai semua?", 
+                        isCorrect: true, 
+                        feedback: "Bagus! Mengulang detail menu menjamin tidak terjadinya kesalahan input data dan miskomunikasi masakan." 
+                    },
+                    { 
+                        text: "Oke pesanan dicatat ya, Nasi Goreng dan Teh Manis. Langsung bayar saja.", 
+                        isCorrect: false, 
+                        feedback: "Tidak aman. Tidak ada konfirmasi ulang formal yang melibatkan feedback langsung pelanggan." 
+                    },
+                    { 
+                        text: "Satu nasi goreng spesial dan satu teh es manis ya. Sudah ya, tidak ada revisi kan?", 
+                        isCorrect: false, 
+                        feedback: "Gaya bicara terlalu informal dan terkesan menuntut pelanggan tergesa-gesa." 
+                    }
+                ]
+            },
+            {
+                phase: "FASE 5: METODE PEMBAYARAN",
+                avatar: "👨‍🦱",
+                customer: "Sudah benar semua Kak. Berapa total harga yang harus saya bayar?",
+                options: [
+                    { 
+                        text: "Totalnya jadi 50 ribu ya Kak. Pembayarannya mau pakai Cash, Kartu, atau scan Barcode (QRIS)?", 
+                        isCorrect: true, 
+                        feedback: "Benar! Menjelaskan nominal total secara sopan dan membuka 3 pilihan channel opsi pembayaran resmi." 
+                    },
+                    { 
+                        text: "Totalnya 50 ribu. Mau gesek debit kartu atau bayar transfer?", 
+                        isCorrect: false, 
+                        feedback: "Opsi pembayaran kurang lengkap. Anda lupa menawarkan transaksi tunai (cash) yang merupakan metode paling umum." 
+                    },
+                    { 
+                        text: "Bayar 50 ribu ya Kak, tolong langsung bayar pakai QRIS saja agar cepat proses antreannya.", 
+                        isCorrect: false, 
+                        feedback: "Tidak diperbolehkan mendikte atau memaksa pelanggan memilih metode pembayaran tertentu." 
+                    }
+                ]
+            },
+            {
+                phase: "FASE 6: TRANSAKSI TUNAI",
+                avatar: "👩‍🦳",
+                customer: "Saya bayar tunai saja Kak, ini uang pas Rp100.000.",
+                options: [
+                    { 
+                        text: "Uangnya saya terima Rp100.000 ya Kak. Ini kembaliannya Rp50.000 beserta struknya, mohon dicek kembali.", 
+                        isCorrect: true, 
+                        feedback: "Sangat baik! Anda menyebut nominal masuk, mengonfirmasi nilai kembalian, menyodorkan struk, dan memohon pelanggan memverifikasi ulang." 
+                    },
+                    { 
+                        text: "Ini struk dan kembaliannya Rp50.000 ya Kak.", 
+                        isCorrect: false, 
+                        feedback: "Kurang lengkap. Anda lupa mengonfirmasi nominal uang Rp100.000 yang Anda terima di awal." 
+                    },
+                    { 
+                        text: "Uang diterima ya. Ini kembaliannya silakan diambil.", 
+                        isCorrect: false, 
+                        feedback: "Tidak profesional. Tidak menyebutkan nominal serah terima uang dan nominal kembalian dengan jelas." 
+                    }
+                ]
+            },
+            {
+                phase: "FASE 7: PENYERAHAN NOMOR MEJA",
+                avatar: "🧑",
+                customer: "Terima kasih Kak. Terus bagaimana saya bisa mendapatkan makanan saya?",
+                options: [
+                    { 
+                        text: "Ini nomor mejanya ya Kak (Nomor 5). Mohon nomor ini diletakkan di atas meja yang Kakak pilih nanti.", 
+                        isCorrect: true, 
+                        feedback: "Hebat! Anda mengarahkan penyerahan nomor identifikasi meja secara tepat tanpa kalimat tambahan di luar SOP." 
+                    },
+                    { 
+                        text: "Karena sudah lunas, ini nomor mejanya ya Kak. Tolong ditaruh di mana saja meja yang kosong.", 
+                        isCorrect: false, 
+                        feedback: "Ingat! Kalimat 'Karena sudah lunas' tidak masuk standar SOP pelayanan Foodcourt BSD Plaza." 
+                    },
+                    { 
+                        text: "Ini nomor mejanya, bawa saja nanti makanan diantar ke tempat duduk oleh koki.", 
+                        isCorrect: false, 
+                        feedback: "Instruksi keliru. Pelanggan wajib menaruh nomor di atas meja agar mudah terpantau oleh tim waiter." 
+                    }
+                ]
+            },
+            {
+                phase: "FASE 8: EDUKASI NOTA & SAPAAN PENUTUP",
+                avatar: "🧑‍🦰",
+                customer: "Baik Kak, nomor meja sudah saya bawa. Lalu apa instruksi selanjutnya?",
+                options: [
+                    { 
+                        text: "Kak, ini ada 2 rangkap nota. Mohon 1 rangkap yang ini diserahkan kembali ke Counter tempat Kakak pesan tadi ya, sebagai tanda kalau sudah bayar dan nomor mejanya sudah diambil. Terima kasih banyak Kak! Silakan ditunggu pesanannya, selamat menikmati!", 
+                        isCorrect: true, 
+                        feedback: "Luar biasa! Edukasi alur penukaran kertas 2 rangkap nota dilakukan sangat rinci dan ditutup salam penyemangat bernuansa prima." 
+                    },
+                    { 
+                        text: "Bawa kertas nota ini ke counter masak ya Kak biar diproses dapur. Terima kasih kunjungannya ke BSD Plaza!", 
+                        isCorrect: false, 
+                        feedback: "Kurang tepat. Tempat penukaran adalah Foodcourt BSD Plaza, bukan nama mall secara umum." 
+                    },
+                    { 
+                        text: "Kembalikan nota ini ke tempat counter tadi ya Kak. Terima kasih banyak!", 
+                        isCorrect: false, 
+                        feedback: "Terlalu singkat. Tidak ada penjelasan kegunaan penyerahan kembali 2 rangkap nota sebagai validasi transaksi lunas." 
+                    }
+                ]
+            }
+        ];
+
+        // --- GAME STATES ---
+        let currentQuestion = 0;
+        let score = 0;
+        let gameTimer = null;
+        let timeLeft = 15.0;
+        const totalQuestions = questions.length;
+        let logs = []; // Storage for debriefing details
+
+        // Elements
+        const inputNama = document.getElementById('input-nama');
+        const inputNik = document.getElementById('input-nik');
+        const btnLogin = document.getElementById('btn-login');
+        const btnStart = document.getElementById('btn-start');
+        const btnRestart = document.getElementById('btn-restart');
+        
+        const screenLogin = document.getElementById('screen-login');
+        const screenBriefing = document.getElementById('screen-briefing');
+        const screenGame = document.getElementById('screen-game');
+        const screenResult = document.getElementById('screen-result');
+
+        const globalMuteBtn = document.getElementById('global-mute-btn');
+        const soundIcon = document.getElementById('sound-icon');
+        const soundText = document.getElementById('sound-text');
+
+        // --- VALIDASI NIK & NAMA ---
+        // Alphabet only
+        inputNama.addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+        });
+
+        // Numbers only
+        inputNik.addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        });
+
+        // Mute/Unmute Handler
+        globalMuteBtn.onclick = () => {
+            isMuted = !isMuted;
+            if (isMuted) {
+                soundIcon.innerText = "🔇";
+                soundText.innerText = "MUTED";
+                stopBGM();
+            } else {
+                soundIcon.innerText = "🔊";
+                soundText.innerText = "PLAYING";
+                playBGM();
+                playSFX('click');
+            }
+        };
+
+        // --- STREAMING_CHUNK:Handling game state transitions... ---
+        // Login Transition
+        btnLogin.onclick = () => {
+            playSFX('click');
+            const namaVal = inputNama.value.trim();
+            const nikVal = inputNik.value.trim();
+
+            if (!namaVal || !nikVal) {
+                alert("Harap lengkapi Nama (Alfabet) & NIK (Angka) sebelum masuk!");
+                return;
+            }
+
+            screenLogin.classList.add('hide');
+            screenBriefing.classList.remove('hide');
+        };
+
+        // Start Gameplay
+        btnStart.onclick = () => {
+            playSFX('click');
+            screenBriefing.classList.add('hide');
+            screenGame.classList.remove('hide');
+            
+            // Start BGM on play if unmuted
+            if (!isMuted) playBGM();
+
+            currentQuestion = 0;
+            score = 0;
+            logs = [];
+            
+            loadQuestion();
+        };
+
+        // Render Current Question
+        function loadQuestion() {
+            if (currentQuestion >= totalQuestions) {
+                endGame();
+                return;
+            }
+
+            const data = questions[currentQuestion];
+            
+            // Update UI Phase & Progress
+            document.getElementById('ui-phase-indicator').innerText = data.phase;
+            document.getElementById('ui-customer-avatar').innerText = data.avatar;
+            document.getElementById('ui-customer-text').innerText = data.customer;
+            
+            // Update Progress Bar
+            const progressPct = Math.round((currentQuestion / totalQuestions) * 100);
+            document.getElementById('ui-progress').style.width = `${progressPct}%`;
+            document.getElementById('ui-progress-text').innerText = `${currentQuestion}/${totalQuestions} (${progressPct}%)`;
+            
+            // Generate Badges dynamically
+            updateBadgeUI();
+
+            // Populate Options
+            const optionsContainer = document.getElementById('ui-options');
+            optionsContainer.innerHTML = '';
+
+            // Shuffle option order for dynamic gaming layout
+            const optionsCopy = [...data.options];
+            optionsCopy.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = "neo-btn bg-white hover:bg-yellow-100 p-4 text-left border-4 border-black text-sm font-bold transition-all";
+                btn.innerHTML = opt.text;
+                btn.onclick = () => selectOption(opt);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Start Timer
+            startTimer();
+        }
+
+        // --- STREAMING_CHUNK:Running countdown timers... ---
+        function startTimer() {
+            clearInterval(gameTimer);
+            timeLeft = 15.0;
+            updateTimerUI();
+
+            gameTimer = setInterval(() => {
+                timeLeft -= 0.1;
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    clearInterval(gameTimer);
+                    handleTimeout();
+                }
+                updateTimerUI();
+            }, 100);
+        }
+
+        function updateTimerUI() {
+            const pct = (timeLeft / 15.0) * 100;
+            const timerBar = document.getElementById('ui-timer');
+            const timerText = document.getElementById('ui-timer-text');
+            
+            timerBar.style.width = `${pct}%`;
+            timerText.innerText = `${timeLeft.toFixed(1)}s`;
+
+            // Dynamic patience bar coloring
+            if (pct > 50) {
+                timerBar.style.backgroundColor = '#10b981'; // Emerald Green
+            } else if (pct > 25) {
+                timerBar.style.backgroundColor = '#f59e0b'; // Amber Yellow
+            } else {
+                timerBar.style.backgroundColor = '#ef4444'; // Scarlet Red
+            }
+        }
+
+        // Handle User Answer Selection
+        function selectOption(opt) {
+            clearInterval(gameTimer);
+            playSFX('click');
+
+            let pts = 0;
+            let statusText = "";
+            let titleText = "";
+
+            if (opt.isCorrect) {
+                // Score includes remaining time bonus to encourage speed
+                pts = 100 + Math.round(timeLeft * 5); 
+                score += pts;
+                statusText = "Benar! 🎉";
+                titleText = "SOP Sesuai Standar!";
+                playSFX('correct');
+                document.getElementById('customer-box').classList.remove('shake');
+            } else {
+                statusText = "Salah! ❌";
+                titleText = "SOP Kurang Tepat!";
+                playSFX('wrong');
+                document.getElementById('customer-box').classList.add('shake');
+            }
+
+            document.getElementById('ui-score').innerText = score;
+
+            // Log Result for Debriefing
+            logs.push({
+                phase: questions[currentQuestion].phase,
+                isCorrect: opt.isCorrect,
+                scoreGained: pts,
+                chosen: opt.text,
+                standard: questions[currentQuestion].options.find(o => o.isCorrect).text,
+                explanation: opt.feedback
+            });
+
+            showFeedbackModal(titleText, statusText, opt.feedback);
+        }
+
+        // Handle Timeout Situation
+        function handleTimeout() {
+            playSFX('wrong');
+            document.getElementById('customer-box').classList.add('shake');
+
+            const standardSOP = questions[currentQuestion].options.find(o => o.isCorrect).text;
+            const explanationText = "Kesabaran pelanggan habis karena respon Anda terlalu lambat! Dalam kondisi peak hour, kecepatan kasir adalah prioritas utama.";
+
+            logs.push({
+                phase: questions[currentQuestion].phase,
+                isCorrect: false,
+                scoreGained: 0,
+                chosen: "[WAKTU BERPIKIR HABIS / TIMEOUT]",
+                standard: standardSOP,
+                explanation: explanationText
+            });
+
+            showFeedbackModal("Waktu Habis! ⏳", "Pelanggan Kecewa!", explanationText);
+        }
+
+        // Display Neo-Brutalist Pop-up
+        function showFeedbackModal(title, subtitle, text) {
+            document.getElementById('feedback-title').innerText = `${title} - ${subtitle}`;
+            document.getElementById('feedback-text').innerText = text;
+            
+            document.getElementById('feedback-modal').classList.remove('hide');
+            document.getElementById('modal-overlay').classList.remove('hide');
+        }
+
+        // Modal Action
+        document.getElementById('btn-feedback-next').onclick = () => {
+            playSFX('click');
+            document.getElementById('feedback-modal').classList.add('hide');
+            document.getElementById('modal-overlay').classList.add('hide');
+            document.getElementById('customer-box').classList.remove('shake');
+
+            currentQuestion++;
+            loadQuestion();
+        };
+
+        // --- STREAMING_CHUNK:Managing Badge/Lencana System... ---
+        function updateBadgeUI() {
+            let badge = "⏳";
+            let tooltip = "Belum Ada Lencana";
+
+            if (currentQuestion >= 8) {
+                badge = "🏆";
+                tooltip = "Cashier Champion (Selesai 8 Fase)";
+            } else if (currentQuestion >= 5) {
+                badge = "💳";
+                tooltip = "Transaksi Pro (Selesai 5 Fase)";
+            } else if (currentQuestion >= 2) {
+                badge = "🍔";
+                tooltip = "Sapaan Prima (Selesai 2 Fase)";
+            }
+
+            document.getElementById('ui-active-badge').innerText = badge;
+            document.getElementById('ui-active-badge').title = tooltip;
+        }
+
+        // --- STREAMING_CHUNK:Processing Game Results & Feedback... ---
+        function endGame() {
+            clearInterval(gameTimer);
+            playSFX('victory');
+            
+            screenGame.classList.add('hide');
+            screenResult.classList.remove('hide');
+
+            document.getElementById('ui-final-score').innerText = score;
+
+            // Compute Final Status Badge
+            let badgeSymbol = "🏆";
+            let badgeTitle = "SOP MASTER";
+            let reinforcementText = "";
+
+            if (score >= 800) {
+                badgeSymbol = "🏆";
+                badgeTitle = "CASHIER CHAMPION";
+                reinforcementText = "LUAR BIASA! Anda menguasai penuh seluruh 8 Fase SOP standardisasi transaksi Foodcourt BSD Plaza dengan respons kilat! Anda dinilai siap dan kompeten diterjunkan ke meja Live Counter saat Peak Hour.";
+            } else if (score >= 500) {
+                badgeSymbol = "🥈";
+                badgeTitle = "EXPERT CASHIER";
+                reinforcementText = "HEBAT! Anda memahami dasar operasional transaksi dengan sangat baik. Masih terdapat sedikit kekeliruan kecil atau keterlambatan merespon. Pelajari kembali log kesalahan di bawah agar pelayanan Anda makin sempurna!";
+            } else {
+                badgeSymbol = "🥉";
+                badgeTitle = "TRAINEE CASHIER";
+                reinforcementText = "TETAP SEMANGAT! Pemahaman Anda terhadap kosakata SOP masih membutuhkan bimbingan intensif. Pelanggan di lapangan sangat sensitif terhadap kecepatan dan ketepatan kata sapaan kasir. Yuk, ulas detail evaluasi dan mainkan ulang!";
+            }
+
+            document.getElementById('ui-final-badge').innerText = badgeSymbol;
+            document.getElementById('ui-final-badge-title').innerText = badgeTitle;
+            document.getElementById('ui-reinforcement').innerText = reinforcementText;
+
+            // Generate Detailed SOP Log
+            const feedbackList = document.getElementById('ui-feedback-list');
+            feedbackList.innerHTML = '';
+
+            logs.forEach((log) => {
+                const item = document.createElement('div');
+                item.className = `p-3 rounded-xl border-4 border-black mb-2 text-xs font-bold ${log.isCorrect ? 'bg-emerald-100' : 'bg-red-100'}`;
+                
+                item.innerHTML = `
+                    <p class="uppercase font-black text-xs text-black border-b border-black pb-1 mb-1">${log.phase}</p>
+                    <p class="mb-1"><strong>Status:</strong> ${log.isCorrect ? '<span class="text-emerald-700">SESUAI SOP ✅</span>' : '<span class="text-red-700">REVISI SOP ❌</span>'} (Skor: +${log.scoreGained})</p>
+                    <p class="mb-1 text-gray-700"><strong>Pilihan Anda:</strong> "${log.chosen}"</p>
+                    <p class="mb-1 text-gray-900 bg-white p-1 rounded border border-gray-300"><strong>Kalimat SOP Resmi:</strong> "${log.standard}"</p>
+                    <p class="text-2xs text-gray-600 italic">💡 ${log.explanation}</p>
+                `;
+                feedbackList.appendChild(item);
+            });
+        }
+
+        // Restart Handler
+        btnRestart.onclick = () => {
+            playSFX('click');
+            screenResult.classList.add('hide');
+            screenBriefing.classList.remove('hide');
+        };
+
+    </script>
+</body>
+</html>
